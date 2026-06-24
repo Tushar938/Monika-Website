@@ -50,12 +50,12 @@ export default function Footer() {
             Contact
           </span>
           <a
-            href="mailto:contact@monikaj.com"
+            href="mailto:monika.jhunjhunwala@gmail.com"
             className="text-[16px] leading-[1.6] text-on-primary/80 hover:text-secondary-fixed transition-colors"
           >
-            contact@monikaj.com
+            monika.jhunjhunwala@gmail.com
           </a>
-          <span className="text-[16px] leading-[1.6] text-on-primary/80">Kolkata, West Bengal</span>
+          <span className="text-[16px] leading-[1.6] text-on-primary/80">2, Jessore Road, Kolkata-700028</span>
         </div>
       </div>
     </footer>

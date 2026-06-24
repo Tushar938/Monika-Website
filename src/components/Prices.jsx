@@ -1,38 +1,29 @@
 const plans = [
   {
-    name: 'Discovery Session',
-    price: '₹2,500',
-    duration: '60 min',
-    description: 'A single deep-dive session to map your current challenges and chart a forward path.',
-    features: ['1 × 60-min coaching call', 'Personalised action plan', 'Email follow-up summary'],
+    name: '6-Week Package',
+    price: '₹45,000',
+    duration: '6 weeks',
+    description: 'An intensive six-week programme to break through barriers and build unstoppable momentum.',
+    features: [
+      '6 × 60-min weekly sessions',
+      'Tailored programme to your goals',
+      'Growth assignments & action plans',
+      '24/7 support via email & WhatsApp',
+    ],
     highlight: false,
   },
   {
-    name: 'Transformation Package',
-    price: '₹15,000',
+    name: '3-Month Package',
+    price: '₹75,000',
     duration: '3 months',
-    description: 'A complete 90-day engagement for lasting behavioural and financial transformation.',
+    description: 'A comprehensive three-month engagement for deep, lasting transformation in life and career.',
     features: [
-      '6 × 60-min coaching calls',
-      'Unlimited WhatsApp support',
-      'Goal-tracking worksheets',
-      'EI & NLP assessments',
-      'Bi-weekly accountability check-ins',
+      '12 × 60-min weekly sessions',
+      'Tailored programme to your goals',
+      'Growth assignments & action plans',
+      '24/7 support via email & WhatsApp',
     ],
     highlight: true,
-  },
-  {
-    name: 'Executive Retainer',
-    price: 'Custom',
-    duration: 'Ongoing',
-    description: 'Bespoke advisory for senior leaders who need a strategic confidante on demand.',
-    features: [
-      'Weekly 45-min sessions',
-      'On-call strategic support',
-      'Board / investor prep',
-      'Priority scheduling',
-    ],
-    highlight: false,
   },
 ]
 
@@ -54,7 +45,7 @@ export default function Prices() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch max-w-3xl mx-auto">
         {plans.map((plan) => (
           <div
             key={plan.name}
@@ -94,7 +85,7 @@ export default function Prices() {
             <ul className="space-y-3 flex-1">
               {plan.features.map((f) => (
                 <li key={f} className="flex items-start gap-3">
-                  <span className={`material-symbols-outlined text-base mt-0.5 flex-shrink-0 ${plan.highlight ? 'text-secondary-fixed' : 'text-secondary-fixed'}`}>
+                  <span className="material-symbols-outlined text-base mt-0.5 flex-shrink-0 text-secondary-fixed">
                     check_circle
                   </span>
                   <span className={`text-[16px] leading-[1.6] ${plan.highlight ? 'text-on-primary/80' : 'text-on-surface-variant'}`}>
@@ -115,6 +106,18 @@ export default function Prices() {
             </a>
           </div>
         ))}
+      </div>
+
+      <div className="mt-12 text-center">
+        <p className="text-[16px] leading-[1.6] text-on-surface-variant">
+          Can't afford the full package? Get free life advice and insights by emailing your concern to{' '}
+          <a
+            href="mailto:monika.jhunjhunwala@gmail.com"
+            className="text-primary font-semibold hover:underline"
+          >
+            monika.jhunjhunwala@gmail.com
+          </a>
+        </p>
       </div>
     </section>
   )
