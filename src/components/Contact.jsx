@@ -1,12 +1,33 @@
 import { useState } from 'react'
+import emailjs from '@emailjs/browser'
+
+const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
+const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' })
   const [sent, setSent] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setSent(true)
+    setLoading(true)
+    setError('')
+    try {
+      await emailjs.send(SERVICE_ID, TEMPLATE_ID, {
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        message: form.message,
+      }, PUBLIC_KEY)
+      setSent(true)
+    } catch (err) {
+      setError('Failed to send. Please try again.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -98,11 +119,15 @@ export default function Contact() {
                   className="w-full border border-outline-variant rounded-xl px-4 py-3 text-[16px] text-on-surface bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors resize-none"
                 />
               </div>
+              {error && (
+                <p className="text-red-500 text-[14px] text-center">{error}</p>
+              )}
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center bg-primary text-on-primary text-[14px] font-semibold tracking-[0.05em] px-8 py-4 rounded-full hover:bg-primary/90 transition-colors ambient-shadow-base"
+                disabled={loading}
+                className="w-full inline-flex items-center justify-center bg-primary text-on-primary text-[14px] font-semibold tracking-[0.05em] px-8 py-4 rounded-full hover:bg-primary/90 transition-colors ambient-shadow-base disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                Send Message
+                {loading ? 'Sending...' : 'Send Message'}
               </button>
             </form>
           )}
